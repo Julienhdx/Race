@@ -49,7 +49,7 @@ const motorcyclesData = {
     seatHeight: "805 mm",
     badge: "Best-Seller 2026",
     heroImage: "https://cdn2.yamaha-motor.eu/prod/product-assets/2025/MT07A/2025-Yamaha-MT07A-EU-Icon_Blue-360-Degrees-005-03.jpg",
-    gallery: ["https://cdn2.yamaha-motor.eu/prod/product-assets/2025/MT07A/2025-Yamaha-MT07A-EU-Icon_Blue-360-Degrees-005-03.jpg"],
+    gallery: ["https://cdn2.yamaha-motor.eu/prod/product-assets/2025/MT07A/2025-Yamaha-MT07A-EU-Icon_Blue-360-Degrees-005-03.jpg","https://cdn2.yamaha-motor.eu/prod/product-assets/2027/MT07AIN/2027-Yamaha-MT07AIN-EU-Ice_Storm-Action-002-03.jpg","https://cdn2.yamaha-motor.eu/prod/product-assets/2027/MT07AIN/2027-Yamaha-MT07AIN-EU-Ice_Storm-Action-007-03.jpg","https://cdn2.yamaha-motor.eu/prod/product-assets/2027/MT07AIN/2027-Yamaha-MT07AIN-EU-Ice_Storm-Action-008-03.jpg","https://cdn2.yamaha-motor.eu/prod/product-assets/2027/MT07AIN/2027-Yamaha-MT07AIN-EU-Ice_Storm-Static-001-03.jpg"],
     description: "La MT-07 est la référence incontestée des roadsters grâce à son moteur CP2 gorgé de couple et son châssis agile.",
     features: ["Moteur CP2 conforme EU5", "Écran TFT couleur 5 pouces", "Double disque avant de 298 mm", "Éclairage full LED"]
   },
@@ -66,7 +66,7 @@ const motorcyclesData = {
     seatHeight: "825 mm",
     badge: "Nouvelle Génération",
     heroImage: "https://cdn2.yamaha-motor.eu/prod/product-assets/2025/MT09A/2025-Yamaha-MT09A-EU-Ice_Storm-360-Degrees-005-03.jpg",
-    gallery: ["https://cdn2.yamaha-motor.eu/prod/product-assets/2025/MT09A/2025-Yamaha-MT09A-EU-Ice_Storm-360-Degrees-005-03.jpg"],
+    gallery: ["https://cdn2.yamaha-motor.eu/prod/product-assets/2025/MT09A/2025-Yamaha-MT09A-EU-Ice_Storm-360-Degrees-005-03.jpg","https://cdn2.yamaha-motor.eu/prod/product-assets/2025/MT09A/2025-Yamaha-MT09A-EU-Ice_Storm-Action-003-03.jpg","https://cdn2.yamaha-motor.eu/prod/product-assets/2025/MT09A/2025-Yamaha-MT09A-EU-Ice_Storm-Action-005-03.jpg","https://cdn2.yamaha-motor.eu/prod/product-assets/2025/MT09A/2025-Yamaha-MT09A-EU-Ice_Storm-Action-008-03.jpg","https://cdn2.yamaha-motor.eu/prod/product-assets/2025/MT09A/2025-Yamaha-MT09A-EU-Ice_Storm-Static-003-03.jpg","https://cdn2.yamaha-motor.eu/prod/product-assets/2025/MT09A/2025-Yamaha-MT09A-EU-Ice_Storm-Static-006-03.jpg"],
     description: "Moteur CP3 rugissant, centrale IMU 6 axes et aides électroniques de pointe pour dompter la route avec un contrôle total.",
     features: ["Moteur CP3 890 cm³", "Shifter QSS rapide", "Châssis en aluminium léger", "Contrôle de traction et de cabrage"]
   },
@@ -83,7 +83,7 @@ const motorcyclesData = {
     seatHeight: "825 mm",
     badge: "Édition Premium",
     heroImage: "https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT09DX/2024-Yamaha-MT09DX-EU-Icon_Performance-360-Degrees-004-03.jpg",
-    gallery: ["https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT09DX/2024-Yamaha-MT09DX-EU-Icon_Performance-360-Degrees-004-03.jpg"],
+    gallery: ["https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT09DX/2024-Yamaha-MT09DX-EU-Icon_Performance-360-Degrees-004-03.jpg","https://cdn2.yamaha-motor.eu/prod/product-assets/2027/MT09DX/2027-Yamaha-MT09DX-EU-Icon_Performance-Action-001-03.jpg","https://cdn2.yamaha-motor.eu/prod/product-assets/2027/MT09DX/2027-Yamaha-MT09DX-EU-Icon_Performance-Action-006-03.jpg","https://cdn2.yamaha-motor.eu/prod/product-assets/2027/MT09DX/2027-Yamaha-MT09DX-EU-Icon_Performance-Action-007-03.jpg","https://cdn2.yamaha-motor.eu/prod/product-assets/2027/MT09DX/2027-Yamaha-MT09DX-EU-Icon_Performance-Action-011-03.jpg","https://cdn2.yamaha-motor.eu/prod/product-assets/2027/MT09DX/2027-Yamaha-MT09DX-EU-Icon_Performance-Static-005-03.jpg"],
     description: "Version affûtée de la MT-09 avec suspensions haut de gamme Öhlins et KYB, étriers Brembo Stylema et coloris exclusif R1M.",
     features: ["Suspension arrière Öhlins entièrement réglable", "Étriers monoblocs Brembo Stylema", "Régulateur de vitesse de série", "Coloris exclusif Icon Performance"]
   },
