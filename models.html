@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nos Modèles - Ride the Future</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="index.html" class="logo">RIDE<span class="dot">.</span></a>
+      </div>
+      <nav class="main-nav" id="mainNav">
+        <a href="models.html" class="active">Nos modèles</a>
+        <a href="ocassion.html">Vos occasions</a>
+        <a href="contact.html" class="btn-outline">Contact</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero Section réduit pour la page catalogue -->
+  <section class="hero hero-page">
+    <div class="hero-slider">
+      <div class="slide slide-1" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(11,11,13,1)), url('https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT09DX/2024-Yamaha-MT09DX-EU-Icon_Performance-Action-003-03.jpg')">
+        <div class="slide-content container">
+          <span class="badge">Gamme 2026</span>
+          <h1>Nos Modèles</h1>
+          <p class="lead">Découvrez des machines conçues pour la performance et la liberté.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="container">
+      
+      <!-- Catalogue Section - Gamme Yamaha Complète -->
+      <section class="catalogue page-catalogue">
+        <div class="section-header">
+          <div>
+            <h2>Collection Yamaha</h2>
+            <p class="subtitle">Découvrez nos 19 modèles Yamaha homologués route</p>
+          </div>
+          <div class="filters">
+            <select id="categoryFilter">
+              <option value="all">Toutes les catégories</option>
+              <option value="roadster">Hyper Naked (MT)</option>
+              <option value="sport">Supersport (YZF-R)</option>
+              <option value="adventure">Adventure & Trail (Ténéré)</option>
+              <option value="touring">Sport Touring (Tracer / FJR)</option>
+              <option value="heritage">Sport Heritage (XSR)</option>
+            </select>
+            <input type="text" id="searchInput" placeholder="Rechercher (ex: R7, MT-09, T7...)" />
+          </div>
+        </div>
+
+        <!-- Grille de produits Yamaha (19 Modèles) -->
+        <div class="cards-grid" id="productGrid">
+          
+          <!-- === HYPER NAKED (ROADSTER) === -->
+          <article class="product-card" data-type="roadster" data-name="yamaha mt-125 mt125">
+            <div class="card-media">
+              <img src="https://cdn2.yamaha-motor.eu/prod/product-assets/2026/MT125A/2026-Yamaha-MT125A-EU-Ice_Storm-360-Degrees-005-03.jpg" alt="Yamaha MT-125" />
+            </div>
+            <div class="card-body">
+              <h4>MT-125</h4>
+              <p class="meta">15 CH · Hyper Naked (A1/B)</p>
+              <div class="card-actions">
+                <span class="price">5 699 €</span>
+                <button class="btn-outline"><a href="product-detail.html?model=mt-125">Découvrir </a></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-type="roadster" data-name="yamaha mt-03 mt03">
+            <div class="card-media">
+              <img src="https://cdn2.yamaha-motor.eu/prod/product-assets/2025/MT320/2025-Yamaha-MT320-EU-Midnight_Black-360-Degrees-005-03.jpg" alt="Yamaha MT-03" />
+            </div>
+            <div class="card-body">
+              <h4>MT-03</h4>
+              <p class="meta">42 CH · Hyper Naked (A2)</p>
+              <div class="card-actions">
+                <span class="price">6 499 €</span>
+                <button class="btn-outline"><a href="product-detail.html?model=mt-03">Découvrir</a></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-type="roadster" data-name="yamaha mt-07 mt07">
+            <div class="card-media">
+              <img src="https://cdn2.yamaha-motor.eu/prod/product-assets/2025/MT07A/2025-Yamaha-MT07A-EU-Icon_Blue-360-Degrees-005-03.jpg" alt="Yamaha MT-07" />
+            </div>
+            <div class="card-body">
+              <h4>MT-07</h4>
+              <p class="meta">73.4 CH · Hyper Naked</p>
+              <div class="card-actions">
+                <span class="price">7 999 €</span>
+                <button class="btn-outline"><a href="product-detail.html?model=mt-07">Découvrir</a></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-type="roadster" data-name="yamaha mt-09 mt09">
+            <div class="card-media">
+              <img src="https://cdn2.yamaha-motor.eu/prod/product-assets/2025/MT09A/2025-Yamaha-MT09A-EU-Ice_Storm-360-Degrees-005-03.jpg" alt="Yamaha MT-09" />
+            </div>
+            <div class="card-body">
+              <h4>MT-09</h4>
+              <p class="meta">119 CH · Hyper Naked</p>
+              <div class="card-actions">
+                <span class="price">10 799 €</span>
+                <button class="btn-outline"><a href="product-detail.html?model=mt-09">Découvrir</a></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-type="roadster" data-name="yamaha mt-09 sp mt09sp">
+            <div class="card-media">
+              <img src="https://cdn2.yamaha-motor.eu/prod/product-assets/2024/MT09DX/2024-Yamaha-MT09DX-EU-Icon_Performance-360-Degrees-004-03.jpg" alt="Yamaha MT-09 SP" />
+            </div>
+            <div class="card-body">
+              <h4>MT-09 SP</h4>
+              <p class="meta">119 CH · Hyper Naked Premium</p>
+              <div class="card-actions">
+                <span class="price">12 799 €</span>
+                <button class="btn-outline"><a href="product-detail.html?model=mt-09sp">Découvrir</a></button>
+              </div>
+            </div>
+          </article>
+
+
+          <!-- === SUPERSPORT === -->
+          <article class="product-card" data-type="sport" data-name="yamaha yzf-r125 r125">
+            <div class="card-media">
+              <img src="https://cdn2.yamaha-motor.eu/prod/product-assets/2026/YZF-R125A/2026-Yamaha-YZF-R125A-EU-Icon_Blue-360-Degrees-005-03.jpg" alt="Yamaha R125" />
+            </div>
+            <div class="card-body">
+              <h4>YZF-R125</h4>
+              <p class="meta">15 CH · Supersport (A1/B)</p>
+              <div class="card-actions">
+                <span class="price">5 999 €</span>
+                <button class="btn-outline"><a href="product-detail.html?model=R125">Découvrir</a></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-type="sport" data-name="yamaha yzf-r3 r3">
+            <div class="card-media">
+              <img src="https://cdn2.yamaha-motor.eu/prod/product-assets/2026/YZFR320/2026-Yamaha-YZFR320-EU-Icon_Blue-360-Degrees-005-03.jpg" alt="Yamaha R3" />
+            </div>
+            <div class="card-body">
+              <h4>YZF-R3</h4>
+              <p class="meta">42 CH · Supersport (A2)</p>
+              <div class="card-actions">
+                <span class="price">6 999 €</span>
+                <button class="btn-outline"><a href="product-detail.html?model=R3">Découvrir</a></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-type="sport" data-name="yamaha yzf-r7 r7">
+            <div class="card-media">
+              <img src="https://cdn2.yamaha-motor.eu/prod/product-assets/2026/YZF700R7/2026-Yamaha-YZF700R7-EU-Icon_Blue-360-Degrees-005-03.jpg" alt="Yamaha R7" />
+            </div>
+            <div class="card-body">
+              <h4>YZF-R7</h4>
+              <p class="meta">73.4 CH · Supersport</p>
+              <div class="card-actions">
+                <span class="price">9 799 €</span>
+                <button class="btn-outline"><a href="product-detail.html?model=R7">Découvrir</a></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-type="sport" data-name="yamaha yzf-r9 r9">
+            <div class="card-media">
+              <img src="https://cdn2.yamaha-motor.eu/prod/product-assets/2026/YZF900R9/2026-Yamaha-YZF900R9-EU-Icon_Blue-360-Degrees-005-03.jpg" alt="Yamaha R9" />
+            </div>
+            <div class="card-body">
+              <h4>YZF-R9</h4>
+              <p class="meta">119 CH · Supersport CP3</p>
+              <div class="card-actions">
+                <span class="price">13 499 €</span>
+                <button class="btn-outline"><a href="product-detail.html?model=R9">Découvrir</a></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- === ADVENTURE & TRAIL === -->
+          <article class="product-card" data-type="adventure" data-name="yamaha tenere 700 t7">
+            <div class="card-media">
+              <img src="https://cdn2.yamaha-motor.eu/prod/product-assets/2026/XTZ700/2026-Yamaha-XTZ700-EU-Icon_Blue-360-Degrees-005-03.jpg" alt="Yamaha Ténéré 700" />
+            </div>
+            <div class="card-body">
+              <h4>Ténéré 700</h4>
+              <p class="meta">73.4 CH · Adventure</p>
+              <div class="card-actions">
+                <span class="price">10 999 €</span>
+                <button class="btn-outline"><a href="product-detail.html?model=T700">Découvrir</a></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-type="adventure" data-name="yamaha tenere 700 rally t7">
+            <div class="card-media">
+              <img src="https://cdn2.yamaha-motor.eu/prod/product-assets/2026/XTZ700SPR/2026-Yamaha-XTZ700SPR-EU-Sky_Blue-360-Degrees-005-03.jpg" alt="Yamaha Ténéré 700 Rally" />
+            </div>
+            <div class="card-body">
+              <h4>Ténéré 700 Rally</h4>
+              <p class="meta">73.4 CH · Adventure Off-Road</p>
+              <div class="card-actions">
+                <span class="price">12 499 €</span>
+                <button class="btn-outline"><a href="product-detail.html?model=T700-rally">Découvrir</a></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-type="adventure" data-name="yamaha tenere 700 world raid t7">
+            <div class="card-media">
+              <img src="https://cdn2.yamaha-motor.eu/prod/product-assets/2026/XTZ700D/2026-Yamaha-XTZ700D-EU-Midnight_Black-360-Degrees-005-03.jpg" alt="Yamaha Ténéré 700 World Raid" />
+            </div>
+            <div class="card-body">
+              <h4>Ténéré 700 World Raid</h4>
+              <p class="meta">73.4 CH · Longue Distance</p>
+              <div class="card-actions">
+                <span class="price">13 299 €</span>
+                <button class="btn-outline"><a href="product-detail.html?model=T700-WR">Découvrir</a></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- === SPORT TOURING === -->
+          <article class="product-card" data-type="touring" data-name="yamaha tracer 7 tracer7">
+            <div class="card-media">
+              <img src="https://cdn2.yamaha-motor.eu/prod/product-assets/2026/MT07TRS/2026-Yamaha-MT07TRS-EU-Midnight_Black-360-Degrees-005-03.jpg" alt="Yamaha Tracer 7" />
+            </div>
+            <div class="card-body">
+              <h4>Tracer 7</h4>
+              <p class="meta">73.4 CH · Sport Touring</p>
+              <div class="card-actions">
+                <span class="price">9 299 €</span>
+                <button class="btn-outline"><a href="product-detail.html?model=Tracer7">Découvrir</a></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-type="touring" data-name="yamaha tracer 7 gt tracer7gt">
+            <div class="card-media">
+              <img src="https://cdn2.yamaha-motor.eu/prod/product-assets/2026/MT07TRGTS/2026-Yamaha-MT07TRGTS-EU-Icon_Performance-360-Degrees-005-03.jpg" alt="Yamaha Tracer 7 GT" />
+            </div>
+            <div class="card-body">
+              <h4>Tracer 7 GT</h4>
+              <p class="meta">73.4 CH · Touring Équipé</p>
+              <div class="card-actions">
+                <span class="price">10 199 €</span>
+                <button class="btn-outline"><a href="product-detail.html?model=Tracer7GT">Découvrir</a></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-type="touring" data-name="yamaha tracer 9 tracer9">
+            <div class="card-media">
+              <img src="https://cdn2.yamaha-motor.eu/prod/product-assets/2025/MT09ATRS/2025-Yamaha-MT09ATRS-EU-Midnight_Black-360-Degrees-005-03.jpg" alt="Yamaha Tracer 9" />
+            </div>
+            <div class="card-body">
+              <h4>Tracer 9</h4>
+              <p class="meta">119 CH · Sport Touring CP3</p>
+              <div class="card-actions">
+                <span class="price">12 499 €</span>
+                <button class="btn-outline"><a href="product-detail.html?model=Tracer9">Découvrir</a></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-type="touring" data-name="yamaha tracer 9 gt tracer9gt">
+            <div class="card-media">
+              <img src="https://cdn2.yamaha-motor.eu/prod/product-assets/2025/MT09ATRDXS/2025-Yamaha-MT09ATRDXS-EU-Tech_Back-360-Degrees-005-03.jpg" alt="Yamaha Tracer 9 GT" />
+            </div>
+            <div class="card-body">
+              <h4>Tracer 9 GT+</h4>
+              <p class="meta">119 CH · Radar & Régulateur</p>
+              <div class="card-actions">
+                <span class="price">16 499 €</span>
+                <button class="btn-outline"><a href="product-detail.html?model=Tracer9GT">Découvrir</a></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- === SPORT HERITAGE === -->
+          <article class="product-card" data-type="heritage" data-name="yamaha xsr125 xsr 125">
+            <div class="card-media">
+              <img src="https://cdn2.yamaha-motor.eu/prod/product-assets/2026/XS125/2026-Yamaha-XS125-EU-Yamaha_Blue-360-Degrees-005-03.jpg" alt="Yamaha XSR125" />
+            </div>
+            <div class="card-body">
+              <h4>XSR 125</h4>
+              <p class="meta">15 CH · Neo-Retro (A1/B)</p>
+              <div class="card-actions">
+                <span class="price">4 999 €</span>
+                <button class="btn-outline"><a href="product-detail.html?model=xsr125">Découvrir</a></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-type="heritage" data-name="yamaha xsr700 xsr 700">
+            <div class="card-media">
+              <img src="https://cdn2.yamaha-motor.eu/prod/product-assets/2025/XS850/2025-Yamaha-XS850-EU-Midnight_Black-360-Degrees-005-03.jpg" alt="Yamaha XSR700" />
+            </div>
+            <div class="card-body">
+              <h4>XSR 700</h4>
+              <p class="meta">73.4 CH · Sport Heritage</p>
+              <div class="card-actions">
+                <span class="price">8 799 €</span>
+                <button class="btn-outline"><a href="product-detail.html?model=xsr700">Découvrir</a></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-type="heritage" data-name="yamaha xsr900 xsr 900 gp">
+            <div class="card-media">
+              <img src="https://cdn2.yamaha-motor.eu/prod/product-assets/2026/XS850GP/2026-Yamaha-XS850GP-EU-Legend_Yellow-360-Degrees-005-03.jpg" alt="Yamaha XSR900 GP" />
+            </div>
+            <div class="card-body">
+              <h4>XSR 900 GP</h4>
+              <p class="meta">119 CH · Legend Racer</p>
+              <div class="card-actions">
+                <span class="price">13 499 €</span>
+                <button class="btn-outline"><a href="product-detail.html?model=xsr900">Découvrir</a></button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact" class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong class="logo">RIDE<span class="dot">.</span></strong>
+        <p class="slogan">Ride the Future — Conduis. Ressens. Répète.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#">Confidentialité</a>
+        <a href="#">Mentions légales</a>
+        <a href="#">CGV</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const cards = document.querySelectorAll('.product-card');
+
+    function filterProducts() {
+      const query = searchInput.value.toLowerCase();
+      const category = categoryFilter.value;
+
+      cards.forEach(card => {
+        const name = card.getAttribute('data-name');
+        const type = card.getAttribute('data-type');
+
+        const matchesSearch = name.includes(query);
+        const matchesCategory = category === 'all' || type === category;
+
+        if (matchesSearch && matchesCategory) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    searchInput.addEventListener('input', filterProducts);
+    categoryFilter.addEventListener('change', filterProducts);
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    menuToggle.addEventListener('click', () => {
+      mainNav.classList.toggle('open');
+    });
+  </script>
+
+</body>
+</html>

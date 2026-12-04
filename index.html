@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ride the Future - Boutique Moto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  
+      <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="#" class="logo">RIDE<span class="dot">.</span></a>
+      </div>
+      <nav class="main-nav" id="mainNav">
+        <a href="models.html">Nos modèles</a>
+        <a href="ocassion.html">Vos occasions</a>
+        <a href="contact.html" class="btn-outline">Contact</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-slider">
+      <div class="slide slide-1" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(13,13,13,1)), url('https://cdn2.yamaha-motor.eu/prod/product-assets/2026/YZF700R7/2026-Yamaha-YZF700R7-EU-Icon_Blue-Action-006-03.jpg')">
+        <div class="slide-content container">
+          <span class="badge">Nouveauté 2026</span>
+          <h1>Ride the Future</h1>
+          <p class="lead">Performance. Style. Liberté absolue.</p>
+          <div class="hero-actions">
+            <a href="models.html" class="cta btn-primary">Découvrir les modèles</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="container">
+
+  
+      <section class="mashup">
+        <div class="grid-3">
+          
+  
+          <article class="card highlight">
+            <h3>Top Ventes</h3>
+            <div class="top-list">
+              <div class="top-item">
+                <img src="https://cdn2.yamaha-motor.eu/prod/product-assets/2026/YZF900R9/2026-Yamaha-YZF900R9-EU-Icon_Blue-360-Degrees-005-03.jpg" alt="R9" />
+                <div class="top-info">
+                  <strong>R9</strong>
+                  <span>€39 990 · 214 CH</span>
+                </div>
+              </div>
+              <div class="top-item">
+                <img src="https://cdn2.yamaha-motor.eu/prod/product-assets/2025/XS850/2025-Yamaha-XS850-EU-Midnight_Black-360-Degrees-005-03.jpg" alt="XSR700" />
+                <div class="top-info">
+                  <strong>XSR125</strong>
+                  <span>€39 990 · 214 CH</span>
+                </div>
+              </div>
+              <div class="top-item">
+                <img src="https://www.oneaddiction.com.au/assets/full/DF-MT07.jpg?20260415152045" alt="Yamaha MT-07" />
+                <div class="top-info">
+                  <strong>MT-07</strong>
+                  <span>€7 999 · 73 CH</span>
+                </div>
+              </div>
+              <div class="top-item">
+                <img src="https://cdn2.yamaha-motor.eu/prod/product-assets/2026/XTZ700SPR/2026-Yamaha-XTZ700SPR-EU-Sky_Blue-360-Degrees-005-03.jpg" alt="T700" />
+                <div class="top-info">
+                  <strong>T700-rally</strong>
+                  <span>€21 200 · 207 CH</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Pourquoi RIDE ?</h3>
+            <ul class="features-list">
+              <li>
+                <div class="feature-icon">⚡</div>
+                <div>
+                  <strong>Essai sur rendez-vous</strong>
+                  <p>Réservez un test gratuitement en concessions.</p>
+                </div>
+              </li>
+              <li>
+                <div class="feature-icon">🛡️</div>
+                <div>
+                  <strong>Garantie constructeur</strong>
+                  <p>Toutes nos machines sont couvertes 3 ans.</p>
+                </div>
+              </li>
+              <li>
+                <div class="feature-icon">💳</div>
+                <div>
+                  <strong>Financement flexible</strong>
+                  <p>Solutions de LOA/LLD adaptées à ton budget.</p>
+                </div>
+              </li>
+            </ul>
+          </article>
+
+          <article class="card event-card">
+            <div class="event-tag">Événement</div>
+            <h3>Trackday RIDE 2026</h3>
+            <p class="event-desc">Conduisez sur la piste de Spa Fransorschamps, notre partenaire vous offres 2 places pour un trackday. Places limitées et offerte lors d'un achat !</p>
+            <div class="event-info">
+              <span>📅 04 Avril 2027</span>
+              <span>📍 Circuit de Spa</span>
+            </div>
+            <a href="https://www.spa-francorchamps.be/fr/public-driving-experience" class="btn-primary full-width">S'inscrire à l'event</a>
+          </article>
+
+        </div>
+      </section>
+
+
+      <section id="models" class="catalogue">
+        <div class="section-header">
+          <div>
+            <h2>Nos Modèles</h2>
+            <p class="subtitle">Façonnez votre expérience sur deux roues</p>
+          </div>
+          <div class="filters">
+            <select id="categoryFilter">
+              <option value="all">Tous types</option>
+              <option value="sport">Sport</option>
+              <option value="roadster">Roadster</option>
+              <option value="adventure">Adventure</option>
+            </select>
+            <input type="text" id="searchInput" placeholder="Rechercher un modèle..." />
+          </div>
+        </div>
+
+        <div class="cards-grid" id="productGrid">
+         <article class="product-card" data-type="sport" data-name="yamaha yzf-r9 r9">
+            <div class="card-media">
+              <img src="https://cdn2.yamaha-motor.eu/prod/product-assets/2026/YZF900R9/2026-Yamaha-YZF900R9-EU-Icon_Blue-360-Degrees-005-03.jpg" alt="Yamaha R9" />
+            </div>
+            <div class="card-body">
+              <h4>YZF-R9</h4>
+              <p class="meta">119 CH · Supersport CP3</p>
+              <div class="card-actions">
+                <span class="price">13 499 €</span>
+                <button class="btn-outline">Découvrir</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card" data-type="adventure" data-name="yamaha tenere 700 t7">
+            <div class="card-media">
+              <img src="https://cdn2.yamaha-motor.eu/prod/product-assets/2026/XTZ700/2026-Yamaha-XTZ700-EU-Icon_Blue-360-Degrees-005-03.jpg" alt="Yamaha Ténéré 700" />
+            </div>
+            <div class="card-body">
+              <h4>Ténéré 700</h4>
+              <p class="meta">73.4 CH · Adventure</p>
+              <div class="card-actions">
+                <span class="price">10 999 €</span>
+                <button class="btn-outline">Découvrir</button>
+              </div>
+            </div>
+          </article>
+
+         <article class="product-card" data-type="roadster" data-name="yamaha mt-07 mt07">
+            <div class="card-media">
+              <img src="https://cdn2.yamaha-motor.eu/prod/product-assets/2025/MT07A/2025-Yamaha-MT07A-EU-Icon_Blue-360-Degrees-005-03.jpg" alt="Yamaha MT-07" />
+            </div>
+            <div class="card-body">
+              <h4>MT-07</h4>
+              <p class="meta">73.4 CH · Hyper Naked</p>
+              <div class="card-actions">
+                <span class="price">7 999 €</span>
+                <button class="btn-outline">Découvrir</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="lifestyle" class="lifestyle">
+        <h2>Life On Two Wheels</h2>
+        <p class="subtitle-section">Envoyez-nous vos photos de balade !</p>
+        <div class="media-row">
+          <div class="media-item" style="background-image:url('ps://images.unsplash.com/photo-1609630875171-b1321377ee65?q=80&w=600&auto=format&fit=crop')"></div>
+        </div>
+        <div class="articles">
+          <article class="mini-article">
+            <h4>5 itinéraires pour un week-end d'évasion</h4>
+            <p>Des cols de montagne aux routes côtières sinueuses, découvrez nos tracés favoris.</p>
+            <a href="#" class="read-more">Lire la suite →</a>
+          </article>
+          <article class="mini-article">
+            <h4>Guide : Choisir ses équipements de sécurité</h4>
+            <p>Casque, blouson renforcé et gants homologués : le guide complet pour rouler serein.</p>
+            <a href="#" class="read-more">Lire la suite →</a>
+          </article>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+
+  <footer id="contact" class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong class="logo">RIDE<span class="dot">.</span></strong>
+        <p class="slogan">Ride the Future — Conduis. Ressens. Répète.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#">Confidentialité</a>
+        <a href="#">Mentions légales</a>
+        <a href="#">CGV</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+/* --- SECTION FORMULAIRE D'OCCASIONS --- */
+.add-ad-section {
+  margin: 30px 0 50px;
+}
+
+.form-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  padding: 32px;
+  border-radius: var(--radius);
+}
+
+.ad-form {
+  margin-top: 24px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group.full-width-input {
+  grid-column: span 2;
+}
+
+.form-group label {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--card-border);
+  background: rgba(255, 255, 255, 0.03);
+  color: #faf9f9;
+  font-family: inherit;
+  outline: none;
+  transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--accent);
+  background: rgb(0, 0, 0);
+}
+
+.ad-desc {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 16px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .form-group.full-width-input {
+    grid-column: span 1;
+  }
+}

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Motos d'Occasion - Ride the Future</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="ocassion.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="index.html" class="logo">RIDE<span class="dot">.</span></a>
+      </div>
+      <nav class="main-nav" id="mainNav">
+        <a href="models.html">Nos modèles</a>
+        <a href="ocassion.html" class="active">Vos occasions</a>
+        <a href="contact.html" class="btn-outline">Contact</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero hero-page">
+    <div class="hero-slider">
+      <div class="slide slide-1" style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(11,11,13,1)), url('https://cdn2.yamaha-motor.eu/prod/product-assets/2026/XTZ700/2026-Yamaha-XTZ700-EU-Icon_Blue-Action-014-03.jpg')">
+        <div class="slide-content container">
+          <span class="badge">Occasions vérifiées</span>
+          <h1>Motos d'Occasion</h1>
+          <p class="lead">Achetez ou vendez votre bécane directement dans la communauté RIDE.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="container">
+
+      <!-- Formulaire de dépôt d'annonce -->
+      <section class="add-ad-section">
+        <div class="card form-card">
+          <h3>➕ Publier une annonce d'occasion</h3>
+          <p class="subtitle">Complétez les informations pour mettre votre moto en ligne instantanément.</p>
+
+          <form id="addAdForm" class="ad-form">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="title">Titre de l'annonce *</label>
+                <input type="text" id="title" placeholder="ex: Yamaha MT-07 A2 très bon état" required />
+              </div>
+
+              <div class="form-group">
+                <label for="brand">Marque / Modèle *</label>
+                <input type="text" id="brand" placeholder="ex: Yamaha MT-07" required />
+              </div>
+
+              <div class="form-group">
+                <label for="price">Prix (€) *</label>
+                <input type="number" id="price" placeholder="ex: 6500" required />
+              </div>
+
+              <div class="form-group">
+                <label for="year">Année *</label>
+                <input type="number" id="year" placeholder="ex: 2021" required />
+              </div>
+
+              <div class="form-group">
+                <label for="mileage">Kilométrage (km) *</label>
+                <input type="number" id="mileage" placeholder="ex: 14500" required />
+              </div>
+
+              <div class="form-group">
+                <label for="category">Catégorie *</label>
+                <select id="category" required>
+                  <option value="roadster">Roadster</option>
+                  <option value="sport">Sport</option>
+                  <option value="adventure">Adventure</option>
+                  <option value="heritage">Heritage</option>
+                  <option value="touring">Touring</option>
+                </select>
+              </div>
+
+              <div class="form-group full-width-input">
+                <label for="imageUrl">Lien de l'image (URL photo) *</label>
+                <input type="url" id="imageUrl" placeholder="https://images.unsplash.com/photo-..." required />
+              </div>
+
+              <div class="form-group full-width-input">
+                <label for="description">Description & Équipements *</label>
+                <textarea id="description" rows="3" placeholder="Pot Akrapovic, révision faite, pneus neufs..." required></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary full-width">Mettre mon annonce en ligne 🚀</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Section des annonces -->
+      <section class="catalogue page-catalogue">
+        <div class="section-header">
+          <div>
+            <h2>Annonces de la communauté</h2>
+            <p class="subtitle">Trouvez votre prochaine occasion parmi nos offres</p>
+          </div>
+          <div class="filters">
+            <select id="categoryFilter">
+              <option value="all">Toutes les catégories</option>
+              <option value="roadster">Roadster</option>
+              <option value="sport">Sport</option>
+              <option value="adventure">Adventure</option>
+              <option value="heritage">Heritage</option>
+              <option value="touring">Touring</option>
+            </select>
+            <input type="text" id="searchInput" placeholder="Rechercher une occasion..." />
+          </div>
+        </div>
+
+        <!-- Grille où s'affichent les annonces -->
+        <div class="cards-grid" id="occasionGrid">
+          <!-- Les annonces s'ajouteront dynamiquement ici -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact" class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong class="logo">RIDE<span class="dot">.</span></strong>
+        <p class="slogan">Ride the Future — Conduis. Ressens. Répète.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#">Confidentialité</a>
+        <a href="#">Mentions légales</a>
+        <a href="#">CGV</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Code JavaScript de gestion du Stockage Local & Filtres -->
+  <script>
+    // Annonces de départ par défaut s'il n'y en a pas encore en mémoire
+    const defaultAds = [
+      {
+        id: 1,
+        title: "Yamaha MT-07 A2 Perfect Condition",
+        brand: "Yamaha MT-07",
+        price: "6 490",
+        year: "2022",
+        mileage: "9 800",
+        category: "roadster",
+        imageUrl: "https://global-fs.webike-cdn.net/@japan/magazine/wp-content/uploads/2023/05/15_yamaha_mt07_1.jpg",
+        description: "Bride A2 disponible. Ligne complète Arrow, ligne d'origine fournie. Temps de chauffe toujours respecté."
+      },
+      {
+        id: 2,
+        title: "Yamaha Ténéré 700 Rally Edition",
+        brand: "Yamaha Ténéré 700",
+        price: "9 800",
+        year: "2021",
+        mileage: "18 200",
+        category: "adventure",
+        imageUrl: "https://www.motoconcess.com/nas/commun/annonces/1a5ef0f49293489d422743bcb75bb0bbf73c2117/photo-annonce-tenere-700-rally-2026-silencieux-arrow-offert_6abb7b58625c4443722744.jpeg",
+        description: "Sabot moteur alu heavy duty, crash bars, amortisseur préparé. Prête pour le raid !"
+      }
+    ];
+
+    // Récupérer les annonces enregistrées ou initialiser avec les annonces par défaut
+    function getStoredAds() {
+      const stored = localStorage.getItem('ride_occasions');
+      if (!stored) {
+        localStorage.setItem('ride_occasions', JSON.stringify(defaultAds));
+        return defaultAds;
+      }
+      return JSON.parse(stored);
+    }
+
+    // Afficher les annonces dans le HTML
+    function displayAds() {
+      const ads = getStoredAds();
+      const grid = document.getElementById('occasionGrid');
+      grid.innerHTML = '';
+
+      ads.forEach(ad => {
+        const card = document.createElement('article');
+        card.className = 'product-card';
+        card.setAttribute('data-type', ad.category);
+        card.setAttribute('data-name', `${ad.title} ${ad.brand}`.toLowerCase());
+
+        card.innerHTML = `
+          <div class="card-media">
+            <img src="${ad.imageUrl}" alt="${ad.title}" onerror="this.src='https://images.unsplash.com/photo-1558981806-ec527fa84c39?q=80&w=600&auto=format&fit=crop'" />
+          </div>
+          <div class="card-body">
+            <h4>${ad.title}</h4>
+            <p class="meta">${ad.year} · ${ad.mileage} km · ${ad.category.toUpperCase()}</p>
+            <p class="ad-desc">${ad.description}</p>
+            <div class="card-actions">
+              <span class="price">${ad.price} €</span>
+              <button class="btn-outline">Contacter</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      filterProducts(); // Re-filtrer si une recherche est en cours
+    }
+
+    // Ajouter une nouvelle annonce
+    document.getElementById('addAdForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const newAd = {
+        id: Date.now(),
+        title: document.getElementById('title').value,
+        brand: document.getElementById('brand').value,
+        price: Number(document.getElementById('price').value).toLocaleString('fr-FR'),
+        year: document.getElementById('year').value,
+        mileage: Number(document.getElementById('mileage').value).toLocaleString('fr-FR'),
+        category: document.getElementById('category').value,
+        imageUrl: document.getElementById('imageUrl').value,
+        description: document.getElementById('description').value
+      };
+
+      const currentAds = getStoredAds();
+      currentAds.unshift(newAd); // Ajoute la nouvelle annonce en premier
+
+      localStorage.setItem('ride_occasions', JSON.stringify(currentAds));
+      displayAds(); // Met à jour la liste affichée
+
+      this.reset(); // Réinitialise le formulaire
+      alert('Votre annonce a été mise en ligne avec succès !');
+    });
+
+    // Filtres & Recherche
+    const searchInput = document.getElementById('searchInput');
+    const categoryFilter = document.getElementById('categoryFilter');
+
+    function filterProducts() {
+      const query = searchInput.value.toLowerCase();
+      const category = categoryFilter.value;
+      const cards = document.querySelectorAll('#occasionGrid .product-card');
+
+      cards.forEach(card => {
+        const name = card.getAttribute('data-name');
+        const type = card.getAttribute('data-type');
+
+        const matchesSearch = name.includes(query);
+        const matchesCategory = category === 'all' || type === category;
+
+        if (matchesSearch && matchesCategory) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    searchInput.addEventListener('input', filterProducts);
+    categoryFilter.addEventListener('change', filterProducts);
+
+    // Menu Mobile
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    menuToggle.addEventListener('click', () => {
+      mainNav.classList.toggle('open');
+    });
+
+    // Chargement initial
+    displayAds();
+  </script>
+</body>
+</html>

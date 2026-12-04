@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Détail du Produit - RIDE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  
+/* Bannière Hero façon Yamaha */
+.product-hero {
+position: relative;
+min-height: 480px;
+background-size: cover;
+background-position: center;
+display: flex;
+align-items: center;
+border-bottom: 2px solid #3347ff;
+}
+
+.product-hero::before {
+content: "";
+position: absolute;
+inset: 0;
+background: linear-gradient(90deg, rgba(11, 11, 13, 0.95) 0%, rgba(11, 11, 13, 0.7) 50%, rgba(11, 11, 13, 0.2) 100%);
+}
+
+.hero-content {
+position: relative;
+z-index: 2;
+max-width: 600px;
+padding: 40px 0;
+}
+
+.hero-subtitle {
+text-transform: uppercase;
+font-size: 0.9rem;
+font-weight: 700;
+letter-spacing: 1.5px;
+color: #3358ff;
+margin-bottom: 8px;
+}
+
+.hero-title {
+font-family: 'Montserrat', sans-serif;
+font-size: 3.2rem;
+font-weight: 800;
+margin: 0 0 10px 0;
+color: #ffffff;
+line-height: 1.1;
+}
+
+.hero-price-label {
+font-size: 0.9rem;
+color: #aaa;
+margin-bottom: 2px;
+}
+
+.hero-price {
+font-size: 2.2rem;
+font-weight: 800;
+color: #ffffff;
+margin-bottom: 25px;
+}
+
+.hero-actions {
+display: flex;
+gap: 15px;
+flex-wrap: wrap;
+}
+
+.btn-primary-ride {
+background: #3363ff;
+color: #ffffff;
+font-family: 'Montserrat', sans-serif;
+font-weight: 700;
+padding: 14px 28px;
+border-radius: 30px;
+text-decoration: none;
+text-transform: uppercase;
+font-size: 0.95rem;
+letter-spacing: 0.5px;
+transition: background 0.2s ease, transform 0.2s ease;
+display: inline-block;
+}
+
+.btn-primary-ride:hover {
+background: #2e4ae6;
+transform: translateY(-2px);
+}
+
+.btn-secondary-ride {
+background: rgba(255, 255, 255, 0.1);
+color: #ffffff;
+border: 1px solid rgba(255, 255, 255, 0.3);
+font-family: 'Montserrat', sans-serif;
+font-weight: 700;
+padding: 14px 28px;
+border-radius: 30px;
+text-decoration: none;
+text-transform: uppercase;
+font-size: 0.95rem;
+letter-spacing: 0.5px;
+transition: all 0.2s ease;
+display: inline-block;
+}
+
+.btn-secondary-ride:hover {
+background: rgba(255, 255, 255, 0.2);
+border-color: #ffffff;
+}
+
+/* Section principale sous le Hero */
+.product-body-section {
+padding: 60px 0;
+}
+
+.product-grid-layout {
+display: grid;
+grid-template-columns: 1.2fr 0.8fr;
+gap: 50px;
+align-items: start;
+}
+
+/* Carrousel Media & Galerie */
+.product-main-media {
+background: #151518;
+border-radius: 12px;
+padding: 20px;
+border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.gallery-viewer-container {
+position: relative;
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 380px;
+background: #0d0d0f;
+border-radius: 8px;
+padding: 10px;
+overflow: hidden;
+}
+
+.gallery-viewer-container img {
+max-width: 100%;
+height: auto;
+max-height: 380px;
+object-fit: contain;
+transition: opacity 0.3s ease;
+}
+
+/* Boutons flèches du carrousel */
+.gallery-nav-btn {
+position: absolute;
+top: 50%;
+transform: translateY(-50%);
+background: rgba(0, 0, 0, 0.6);
+color: #ffffff;
+border: 1px solid rgba(255, 255, 255, 0.2);
+width: 44px;
+height: 44px;
+border-radius: 50%;
+font-size: 1.2rem;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: all 0.2s ease;
+z-index: 5;
+}
+
+.gallery-nav-btn:hover {
+background: #3363ff;
+border-color: #3363ff;
+}
+
+.gallery-nav-btn.prev { left: 15px; }
+.gallery-nav-btn.next { right: 15px; }
+
+/* Bandeau de miniatures */
+.gallery-thumbnails-strip {
+display: flex;
+gap: 10px;
+margin-top: 15px;
+overflow-x: auto;
+padding-bottom: 5px;
+scrollbar-width: thin;
+scrollbar-color: #3363ff #151518;
+}
+
+.thumbnail-item {
+width: 80px;
+height: 60px;
+border-radius: 6px;
+background: #0d0d0f;
+object-fit: cover;
+cursor: pointer;
+opacity: 0.5;
+border: 2px solid transparent;
+transition: all 0.2s ease;
+flex-shrink: 0;
+}
+
+.thumbnail-item:hover {
+opacity: 0.85;
+}
+
+.thumbnail-item.active {
+opacity: 1;
+border-color: #3363ff;
+}
+
+.product-details-content h2 {
+font-family: 'Montserrat', sans-serif;
+font-size: 2rem;
+margin: 0 0 15px 0;
+color: #ffffff;
+}
+
+.product-description-p {
+color: #cccccc;
+line-height: 1.7;
+font-size: 1rem;
+margin-bottom: 35px;
+}
+
+.specs-container {
+background: #151518;
+border-radius: 12px;
+padding: 25px;
+border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.specs-container h3 {
+font-family: 'Montserrat', sans-serif;
+font-size: 1.2rem;
+margin: 0 0 20px 0;
+color: #ffffff;
+text-transform: uppercase;
+letter-spacing: 0.5px;
+}
+
+.specs-list-grid {
+list-style: none;
+padding: 0;
+margin: 0;
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 15px;
+}
+
+.specs-list-grid li {
+font-size: 0.92rem;
+color: #999999;
+display: flex;
+flex-direction: column;
+gap: 3px;
+}
+
+.specs-list-grid li strong {
+color: #ffffff;
+font-weight: 600;
+}
+
+@media (max-width: 900px) {
+.product-grid-layout {
+grid-template-columns: 1fr;
+gap: 30px;
+}
+.hero-title {
+font-size: 2.4rem;
+}
+.specs-list-grid {
+grid-template-columns: 1fr;
+}
+}
+</style>
+</head>
+<body>
+
+<!-- Structure Header habituelle -->
+<header class="site-header">
+<div class="container header-inner">
+<div class="brand">
+<a href="index.html" class="logo">RIDE<span class="dot">.</span></a>
+</div>
+<nav class="main-nav">
+<a href="models.html">&larr; Nos modèles</a>
+<a href="ocassion.html">Vos occasions</a>
+<a href="contact.html" class="btn-outline">Contact</a>
+</nav>
+</div>
+</header>
+
+<main id="main-content">
+<!-- Section Hero dynamique façon site constructeur -->
+<section id="product-hero" class="product-hero">
+<div class="container">
+<div class="hero-content">
+<div id="hero-subtitle" class="hero-subtitle">SE CONNECTER À LA SÉRIE</div>
+<h1 id="hero-title" class="hero-title">--</h1>
+<div class="hero-price-label">À partir de</div>
+<div id="hero-price" class="hero-price">-- €</div>
+<div class="hero-actions">
+<a id="customize-btn" href="#" class="btn-primary-ride">Configurez votre moto</a>
+<a href="#details-section" class="btn-secondary-ride">Découvrir ↓</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Section Présentation & Fiche Technique -->
+<section id="details-section" class="product-body-section">
+<div class="container">
+<div class="product-grid-layout">
+
+<!-- Galerie interactive avec carrousel et miniatures -->
+<div class="product-main-media">
+<div class="gallery-viewer-container">
+<button id="prev-img-btn" class="gallery-nav-btn prev">&larr;</button>
+<img id="product-image" src="" alt="Moto Yamaha" />
+<button id="next-img-btn" class="gallery-nav-btn next">&rarr;</button>
+</div>
+
+<!-- Miniatures chargées dynamiquement -->
+<div id="gallery-thumbnails" class="gallery-thumbnails-strip"></div>
+</div>
+
+<div class="product-details-content">
+<h2 id="product-title-secondary">--</h2>
+<p id="product-description" class="product-description-p">--</p>
+
+<div class="specs-container">
+<h3>Caractéristiques techniques</h3>
+<ul id="specs-list" class="specs-list-grid">
+</ul>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+<div class="container footer-inner">
+<div class="footer-brand">
+<strong class="logo">RIDE<span class="dot">.</span></strong>
+<p class="slogan">Ride the Future — Conduis. Ressens. Répète.</p>
+</div>
+<div class="footer-links">
+<a href="#">Confidentialité</a>
+<a href="#">Mentions légales</a>
+<a href="#">CGV</a>
+</div>
+</div>
+</footer>
+
+<!-- Scripts -->
+<script src="data.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+const urlParams = new URLSearchParams(window.location.search);
+const modelId = urlParams.get('model');
+
+if (modelId && typeof motorcyclesData !== 'undefined' && motorcyclesData[modelId]) {
+const moto = motorcyclesData[modelId];
+
+// Section Hero
+document.getElementById('hero-subtitle').textContent = moto.subtitle || moto.category || 'GAMME YAMAHA';
+document.getElementById('hero-title').textContent = moto.title || 'Modèle Yamaha';
+document.getElementById('hero-price').textContent = moto.price || '';
+
+const heroSection = document.getElementById('product-hero');
+const heroImgSrc = moto.heroImage || (moto.gallery && moto.gallery[0]) || '';
+if (heroImgSrc) {
+heroSection.style.backgroundImage = `linear-gradient(90deg, rgba(11, 11, 13, 0.95) 0%, rgba(11, 11, 13, 0.7) 50%, rgba(11, 11, 13, 0.2) 100%), url('${heroImgSrc}')`;
+}
+
+// Bouton de personnalisation
+document.getElementById('customize-btn').href = `devis.html?model=${modelId}`;
+
+// Section détails
+document.getElementById('product-title-secondary').textContent = moto.title || '';
+document.getElementById('product-description').textContent = moto.description || '';
+
+// --- GESTION DE LA GALERIE D'IMAGES DYNAMIQUE ---
+const galleryImages = (moto.gallery && moto.gallery.length > 0) ? moto.gallery : [heroImgSrc];
+let currentIndex = 0;
+
+const mainImage = document.getElementById('product-image');
+const thumbnailsContainer = document.getElementById('gallery-thumbnails');
+const prevBtn = document.getElementById('prev-img-btn');
+const nextBtn = document.getElementById('next-img-btn');
+
+function updateGallery(index) {
+currentIndex = index;
+mainImage.src = galleryImages[currentIndex];
+mainImage.alt = `${moto.title} - Image ${currentIndex + 1}`;
+
+// Mise à jour de la classe active sur la miniature
+const thumbs = thumbnailsContainer.querySelectorAll('.thumbnail-item');
+thumbs.forEach((thumb, i) => {
+if (i === currentIndex) {
+thumb.classList.add('active');
+} else {
+thumb.classList.remove('active');
+}
+});
+}
+
+// Génération des miniatures
+thumbnailsContainer.innerHTML = '';
+if (galleryImages.length > 1) {
+galleryImages.forEach((imgUrl, i) => {
+const thumb = document.createElement('img');
+thumb.src = imgUrl;
+thumb.alt = `Miniature ${i + 1}`;
+thumb.className = `thumbnail-item ${i === 0 ? 'active' : ''}`;
+thumb.addEventListener('click', () => updateGallery(i));
+thumbnailsContainer.appendChild(thumb);
+});
+} else {
+// Masquer les flèches si une seule photo existe
+prevBtn.style.display = 'none';
+nextBtn.style.display = 'none';
+}
+
+// Événements flèches carrousel
+prevBtn.addEventListener('click', () => {
+let newIndex = currentIndex - 1;
+if (newIndex < 0) newIndex = galleryImages.length - 1;
+updateGallery(newIndex);
+});
+
+nextBtn.addEventListener('click', () => {
+let newIndex = currentIndex + 1;
+if (newIndex >= galleryImages.length) newIndex = 0;
+updateGallery(newIndex);
+});
+
+// Chargement de l'image initiale
+updateGallery(0);
+
+// Fiche technique
+const specsList = document.getElementById('specs-list');
+const specs = [
+{ label: 'Moteur', val: moto.engine },
+{ label: 'Puissance', val: moto.power },
+{ label: 'Couple', val: moto.torque },
+{ label: 'Poids', val: moto.weight },
+{ label: 'Hauteur de selle', val: moto.seatHeight },
+{ label: 'Permis / Badge', val: moto.badge }
+];
+
+specsList.innerHTML = specs
+.filter(s => s.val)
+.map(s => `<li><span>${s.label}</span> <strong>${s.val}</strong></li>`)
+.join('');
+
+} else {
+document.getElementById('main-content').innerHTML = `
+<div class="container" style="text-align: center; padding: 100px 20px;">
+<h2>Modèle introuvable</h2>
+<p style="color: #888; margin-top: 10px;">Le modèle demandé n'existe pas ou a été déplacé.</p>
+<a href="models.html" class="btn-primary-ride" style="margin-top: 25px;">Retour à la collection</a>
+</div>
+`;
+}
+});
+</script>
+</body>
+</html>
