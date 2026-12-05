@@ -12,13 +12,14 @@
 </head>
 <body>
 
-  <!-- Header -->
+ 
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand">
         <a href="index.html" class="logo">RIDE<span class="dot">.</span></a>
       </div>
       <nav class="main-nav" id="mainNav">
+        <a href="index.html">Acceuil</a>
         <a href="models.html">Nos modèles</a>
         <a href="ocassion.html" class="active">Vos occasions</a>
         <a href="contact.html" class="btn-outline">Contact</a>
@@ -27,7 +28,6 @@
     </div>
   </header>
 
-  <!-- Hero Section -->
   <section class="hero hero-page">
     <div class="hero-slider">
       <div class="slide slide-1" style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(11,11,13,1)), url('https://cdn2.yamaha-motor.eu/prod/product-assets/2026/XTZ700/2026-Yamaha-XTZ700-EU-Icon_Blue-Action-014-03.jpg')">
@@ -43,7 +43,6 @@
   <main>
     <div class="container">
 
-      <!-- Formulaire de dépôt d'annonce -->
       <section class="add-ad-section">
         <div class="card form-card">
           <h3>➕ Publier une annonce d'occasion</h3>
@@ -103,7 +102,6 @@
         </div>
       </section>
 
-      <!-- Section des annonces -->
       <section class="catalogue page-catalogue">
         <div class="section-header">
           <div>
@@ -123,16 +121,13 @@
           </div>
         </div>
 
-        <!-- Grille où s'affichent les annonces -->
         <div class="cards-grid" id="occasionGrid">
-          <!-- Les annonces s'ajouteront dynamiquement ici -->
         </div>
       </section>
 
     </div>
   </main>
 
-  <!-- Footer -->
   <footer id="contact" class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
@@ -147,9 +142,7 @@
     </div>
   </footer>
 
-  <!-- Code JavaScript de gestion du Stockage Local & Filtres -->
   <script>
-    // Annonces de départ par défaut s'il n'y en a pas encore en mémoire
     const defaultAds = [
       {
         id: 1,
@@ -175,7 +168,6 @@
       }
     ];
 
-    // Récupérer les annonces enregistrées ou initialiser avec les annonces par défaut
     function getStoredAds() {
       const stored = localStorage.getItem('ride_occasions');
       if (!stored) {
@@ -185,7 +177,6 @@
       return JSON.parse(stored);
     }
 
-    // Afficher les annonces dans le HTML
     function displayAds() {
       const ads = getStoredAds();
       const grid = document.getElementById('occasionGrid');
@@ -214,10 +205,9 @@
         grid.appendChild(card);
       });
 
-      filterProducts(); // Re-filtrer si une recherche est en cours
+      filterProducts(); 
     }
 
-    // Ajouter une nouvelle annonce
     document.getElementById('addAdForm').addEventListener('submit', function(e) {
       e.preventDefault();
 
@@ -234,16 +224,16 @@
       };
 
       const currentAds = getStoredAds();
-      currentAds.unshift(newAd); // Ajoute la nouvelle annonce en premier
+      currentAds.unshift(newAd); 
 
       localStorage.setItem('ride_occasions', JSON.stringify(currentAds));
-      displayAds(); // Met à jour la liste affichée
+      displayAds(); 
 
-      this.reset(); // Réinitialise le formulaire
+      this.reset(); 
       alert('Votre annonce a été mise en ligne avec succès !');
     });
 
-    // Filtres & Recherche
+  
     const searchInput = document.getElementById('searchInput');
     const categoryFilter = document.getElementById('categoryFilter');
 
@@ -270,14 +260,13 @@
     searchInput.addEventListener('input', filterProducts);
     categoryFilter.addEventListener('change', filterProducts);
 
-    // Menu Mobile
+  
     const menuToggle = document.getElementById('menuToggle');
     const mainNav = document.getElementById('mainNav');
     menuToggle.addEventListener('click', () => {
       mainNav.classList.toggle('open');
     });
 
-    // Chargement initial
     displayAds();
   </script>
 </body>

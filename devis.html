@@ -3,13 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Personnalisation & Devis 3D - RIDE</title>
+<title>Personnalisation - RIDE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 
-<!-- Composant Web Model-Viewer pour l'affichage des fichiers .glb -->
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
 
 <style>
@@ -24,7 +23,6 @@ gap: 40px;
 align-items: start;
 }
 
-/* Conteneur Zone 3D */
 .container-3d {
 background: #111114;
 border-radius: 12px;
@@ -58,7 +56,6 @@ border: 1px solid rgba(255, 255, 255, 0.1);
 z-index: 5;
 }
 
-/* --- ÉCRAN DE CHARGEMENT STYLÉ (LOADER 5 SECONDES) --- */
 .loader-overlay {
 position: absolute;
 inset: 0;
@@ -121,7 +118,6 @@ text-transform: uppercase;
 50% { transform: scale(1.05); opacity: 1; filter: drop-shadow(0 0 12px rgba(51, 99, 255, 0.6)); }
 }
 
-/* Panneau de configuration */
 .config-panel {
 background: #151518;
 border-radius: 12px;
@@ -282,9 +278,8 @@ height: 380px;
 <main class="container configurator-section">
 <div class="configurator-grid">
 
-<!-- Zone d'affichage 3D -->
+
 <div class="container-3d">
-<!-- Écran de chargement de 5 secondes -->
 <div id="loader-overlay" class="loader-overlay">
 <div class="loader-logo">RIDE<span class="dot">.</span></div>
 <div class="loader-bar-container">
@@ -306,12 +301,11 @@ interaction-prompt="auto">
 <div class="controls-hint">💡 Maintenez le clic pour faire pivoter à 360°</div>
 </div>
 
-<!-- Panneau d'options & devis -->
 <div class="config-panel">
 <h1 id="config-title">Personnalisation</h1>
 <div id="config-base-price" class="base-price">Prix de base : -- €</div>
 
-<!-- Finitions -->
+
 <div class="option-group">
 <h3>1. Finition / Coloris</h3>
 <div class="color-selector">
@@ -321,7 +315,6 @@ interaction-prompt="auto">
 </div>
 </div>
 
-<!-- Options -->
 <div class="option-group">
 <h3>2. Options & Accessoires</h3>
 <div class="options-list">
@@ -344,7 +337,6 @@ interaction-prompt="auto">
 </div>
 </div>
 
-<!-- Total & Validation -->
 <div class="price-summary-box">
 <div class="price-row">
 <span>Total estimé :</span>
@@ -371,7 +363,7 @@ interaction-prompt="auto">
 </div>
 </footer>
 
-<!-- Script de données et logique dynamique -->
+
 <script src="data.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
@@ -383,18 +375,18 @@ let baseNumericPrice = 0;
 if (typeof motorcyclesData !== 'undefined' && motorcyclesData[modelId]) {
 const moto = motorcyclesData[modelId];
 
-// Titres & Prix
+
 document.getElementById('config-title').textContent = `Personnaliser : ${moto.title}`;
 document.getElementById('config-base-price').textContent = `Prix de base : ${moto.price}`;
 
 baseNumericPrice = parseInt(moto.price.replace(/[^0-9]/g, ''), 10) || 0;
 
-// Fichier 3D (.glb) chargé dans le composant
+
 const viewer = document.getElementById('moto-3d-viewer');
 viewer.src = moto.model3D || 'assets/3d/default_motorcycle.glb';
 }
 
-// --- ANIMATION DU CHARGEMENT DE 5 SECONDES ---
+
 const progressBar = document.getElementById('loader-progress');
 const loaderOverlay = document.getElementById('loader-overlay');
 const totalDuration = 5000; // 5000ms = 5 secondes
@@ -408,11 +400,11 @@ progressBar.style.width = `${percentage}%`;
 
 if (elapsed >= totalDuration) {
 clearInterval(loaderInterval);
-loaderOverlay.classList.add('hidden'); // Masque l'écran de chargement
+loaderOverlay.classList.add('hidden'); 
 }
 }, intervalTime);
 
-// Calculateur de Prix en direct
+
 const checkboxes = document.querySelectorAll('.accessory-check');
 const totalPriceDisplay = document.getElementById('total-price-display');
 
@@ -431,7 +423,7 @@ totalPriceDisplay.textContent = `${finalTotal.toLocaleString('fr-FR')} €`;
 checkboxes.forEach(cb => cb.addEventListener('change', calculateTotal));
 calculateTotal();
 
-// Gestion de la sélection des couleurs
+
 const colorDots = document.querySelectorAll('.color-dot');
 colorDots.forEach(dot => {
 dot.addEventListener('click', () => {
@@ -440,7 +432,7 @@ dot.classList.add('active');
 });
 });
 
-// Soumission du devis
+
 document.getElementById('btn-request-quote').addEventListener('click', () => {
 alert(`Demande de devis enregistrée pour un montant total de ${totalPriceDisplay.textContent} !`);
 });

@@ -10,15 +10,15 @@
 <link rel="stylesheet" href="style.css">
 <style>
   
-/* Bannière Hero façon Yamaha */
 .product-hero {
-position: relative;
-min-height: 480px;
-background-size: cover;
-background-position: center;
-display: flex;
-align-items: center;
-border-bottom: 2px solid #3347ff;
+  position: relative;
+  min-height: 480px;
+  padding-top: 70px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  border-bottom: 2px solid #3347ff;
 }
 
 .product-hero::before {
@@ -113,7 +113,7 @@ background: rgba(255, 255, 255, 0.2);
 border-color: #ffffff;
 }
 
-/* Section principale sous le Hero */
+
 .product-body-section {
 padding: 60px 0;
 }
@@ -125,7 +125,7 @@ gap: 50px;
 align-items: start;
 }
 
-/* Carrousel Media & Galerie */
+
 .product-main-media {
 background: #151518;
 border-radius: 12px;
@@ -138,22 +138,23 @@ position: relative;
 display: flex;
 justify-content: center;
 align-items: center;
-min-height: 380px;
-background: #0d0d0f;
-border-radius: 8px;
-padding: 10px;
 overflow: hidden;
+min-height: auto;
+background: #0d0d0f;
+padding: 0;
 }
 
 .gallery-viewer-container img {
 max-width: 100%;
 height: auto;
-max-height: 380px;
 object-fit: contain;
 transition: opacity 0.3s ease;
+max-height: 260px;
+display: block;   
+border-radius: 8px;
 }
 
-/* Boutons flèches du carrousel */
+
 .gallery-nav-btn {
 position: absolute;
 top: 50%;
@@ -181,7 +182,7 @@ border-color: #3363ff;
 .gallery-nav-btn.prev { left: 15px; }
 .gallery-nav-btn.next { right: 15px; }
 
-/* Bandeau de miniatures */
+
 .gallery-thumbnails-strip {
 display: flex;
 gap: 10px;
@@ -267,37 +268,99 @@ font-weight: 600;
 }
 
 @media (max-width: 900px) {
-.product-grid-layout {
-grid-template-columns: 1fr;
-gap: 30px;
-}
-.hero-title {
-font-size: 2.4rem;
-}
-.specs-list-grid {
-grid-template-columns: 1fr;
-}
+  .product-hero {
+    min-height: auto;
+    padding: 95px 0 35px;
+    background-position: 70% center; 
+  }
+
+  .hero-content {
+    padding: 10px 0;
+  }
+
+  .hero-title {
+    font-size: 2.2rem;
+  }
+
+  .hero-price {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .btn-primary-ride,
+  .btn-secondary-ride {
+    width: 100%;
+    text-align: center;
+    padding: 13px 20px;
+    font-size: 0.85rem;
+  }
+
+  .product-body-section {
+    padding: 30px 0 50px;
+  }
+
+  .product-grid-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  
+  .product-main-media {
+    padding: 12px;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .gallery-viewer-container {
+    min-height: 230px;
+    background: #0d0d0f;
+    padding: 10px;
+  }
+
+  .gallery-viewer-container img {
+    max-height: 210px;
+    width: 100%;
+  }
+
+  .gallery-nav-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+
+  .gallery-nav-btn.prev { left: 8px; }
+  .gallery-nav-btn.next { right: 8px; }
+
+  .specs-list-grid {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
 </head>
 <body>
 
-<!-- Structure Header habituelle -->
 <header class="site-header">
-<div class="container header-inner">
-<div class="brand">
-<a href="index.html" class="logo">RIDE<span class="dot">.</span></a>
-</div>
-<nav class="main-nav">
-<a href="models.html">&larr; Nos modèles</a>
-<a href="ocassion.html">Vos occasions</a>
-<a href="contact.html" class="btn-outline">Contact</a>
-</nav>
-</div>
+  <div class="container header-inner">
+    <div class="brand">
+      <a href="index.html" class="logo">RIDE<span class="dot">.</span></a>
+    </div>
+    <nav class="main-nav" id="mainNav">
+        <a href="index.html">Acceuil</a>
+      <a href="models.html" class="active">&larr; Nos modèles</a>
+      <a href="ocassion.html">Vos occasions</a>
+      <a href="contact.html" class="btn-outline">Contact</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+  </div>
 </header>
 
 <main id="main-content">
-<!-- Section Hero dynamique façon site constructeur -->
 <section id="product-hero" class="product-hero">
 <div class="container">
 <div class="hero-content">
@@ -313,12 +376,10 @@ grid-template-columns: 1fr;
 </div>
 </section>
 
-<!-- Section Présentation & Fiche Technique -->
 <section id="details-section" class="product-body-section">
 <div class="container">
 <div class="product-grid-layout">
 
-<!-- Galerie interactive avec carrousel et miniatures -->
 <div class="product-main-media">
 <div class="gallery-viewer-container">
 <button id="prev-img-btn" class="gallery-nav-btn prev">&larr;</button>
@@ -326,7 +387,6 @@ grid-template-columns: 1fr;
 <button id="next-img-btn" class="gallery-nav-btn next">&rarr;</button>
 </div>
 
-<!-- Miniatures chargées dynamiquement -->
 <div id="gallery-thumbnails" class="gallery-thumbnails-strip"></div>
 </div>
 
@@ -346,7 +406,6 @@ grid-template-columns: 1fr;
 </section>
 </main>
 
-<!-- Footer -->
 <footer class="site-footer">
 <div class="container footer-inner">
 <div class="footer-brand">
@@ -361,7 +420,6 @@ grid-template-columns: 1fr;
 </div>
 </footer>
 
-<!-- Scripts -->
 <script src="data.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
@@ -371,7 +429,6 @@ const modelId = urlParams.get('model');
 if (modelId && typeof motorcyclesData !== 'undefined' && motorcyclesData[modelId]) {
 const moto = motorcyclesData[modelId];
 
-// Section Hero
 document.getElementById('hero-subtitle').textContent = moto.subtitle || moto.category || 'GAMME YAMAHA';
 document.getElementById('hero-title').textContent = moto.title || 'Modèle Yamaha';
 document.getElementById('hero-price').textContent = moto.price || '';
@@ -382,14 +439,11 @@ if (heroImgSrc) {
 heroSection.style.backgroundImage = `linear-gradient(90deg, rgba(11, 11, 13, 0.95) 0%, rgba(11, 11, 13, 0.7) 50%, rgba(11, 11, 13, 0.2) 100%), url('${heroImgSrc}')`;
 }
 
-// Bouton de personnalisation
 document.getElementById('customize-btn').href = `devis.html?model=${modelId}`;
 
-// Section détails
 document.getElementById('product-title-secondary').textContent = moto.title || '';
 document.getElementById('product-description').textContent = moto.description || '';
 
-// --- GESTION DE LA GALERIE D'IMAGES DYNAMIQUE ---
 const galleryImages = (moto.gallery && moto.gallery.length > 0) ? moto.gallery : [heroImgSrc];
 let currentIndex = 0;
 
@@ -403,7 +457,6 @@ currentIndex = index;
 mainImage.src = galleryImages[currentIndex];
 mainImage.alt = `${moto.title} - Image ${currentIndex + 1}`;
 
-// Mise à jour de la classe active sur la miniature
 const thumbs = thumbnailsContainer.querySelectorAll('.thumbnail-item');
 thumbs.forEach((thumb, i) => {
 if (i === currentIndex) {
@@ -414,7 +467,6 @@ thumb.classList.remove('active');
 });
 }
 
-// Génération des miniatures
 thumbnailsContainer.innerHTML = '';
 if (galleryImages.length > 1) {
 galleryImages.forEach((imgUrl, i) => {
@@ -426,12 +478,10 @@ thumb.addEventListener('click', () => updateGallery(i));
 thumbnailsContainer.appendChild(thumb);
 });
 } else {
-// Masquer les flèches si une seule photo existe
 prevBtn.style.display = 'none';
 nextBtn.style.display = 'none';
 }
 
-// Événements flèches carrousel
 prevBtn.addEventListener('click', () => {
 let newIndex = currentIndex - 1;
 if (newIndex < 0) newIndex = galleryImages.length - 1;
@@ -444,10 +494,8 @@ if (newIndex >= galleryImages.length) newIndex = 0;
 updateGallery(newIndex);
 });
 
-// Chargement de l'image initiale
 updateGallery(0);
 
-// Fiche technique
 const specsList = document.getElementById('specs-list');
 const specs = [
 { label: 'Moteur', val: moto.engine },
@@ -471,6 +519,15 @@ document.getElementById('main-content').innerHTML = `
 <a href="models.html" class="btn-primary-ride" style="margin-top: 25px;">Retour à la collection</a>
 </div>
 `;
+}
+const menuToggle = document.getElementById('menuToggle');
+const mainNav = document.getElementById('mainNav');
+
+if (menuToggle && mainNav) {
+  menuToggle.addEventListener('click', () => {
+    mainNav.classList.toggle('open');
+    menuToggle.textContent = mainNav.classList.contains('open') ? '✕' : '☰';
+  });
 }
 });
 </script>

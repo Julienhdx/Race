@@ -1,6 +1,5 @@
-// data.js - Données universelles des 19 modèles Yamaha
 const motorcyclesData = {
-  // === HYPER NAKED ===
+
   "mt-125": {
     id: "mt-125",
     title: "Yamaha MT-125",
@@ -88,7 +87,6 @@ const motorcyclesData = {
     features: ["Suspension arrière Öhlins entièrement réglable", "Étriers monoblocs Brembo Stylema", "Régulateur de vitesse de série", "Coloris exclusif Icon Performance"]
   },
 
-  // === SUPERSPORT ===
   "R125": {
     id: "R125",
     title: "Yamaha YZF-R125",
@@ -158,7 +156,6 @@ const motorcyclesData = {
     features: ["Winglets aérodynamiques de course", "Étriers Brembo Stylema", "Suspensions KYB réglables", "Suite électronique complète 6 axes"]
   },
 
-  // === ADVENTURE & TRAIL ===
   "T700": {
     id: "T700",
     title: "Yamaha Ténéré 700",
@@ -211,7 +208,6 @@ const motorcyclesData = {
     features: ["Double réservoir d'essence de 23L", "Amortisseur de direction Öhlins", "Suspension KYB à long débattement", "Écran couleur 5 pouces connecté"]
   },
 
-  // === SPORT TOURING ===
   "Tracer7": {
     id: "Tracer7",
     title: "Yamaha Tracer 7",
@@ -281,7 +277,6 @@ const motorcyclesData = {
     features: ["Régulateur de vitesse adaptatif (ACC)", "Suspensions électroniques KYB KADS", "Écran TFT 7 pouces avec navigation", "Valises rigides de série"]
   },
 
-  // === SPORT HERITAGE ===
   "xsr125": {
     id: "xsr125",
     title: "Yamaha XSR125",

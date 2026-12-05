@@ -17,6 +17,7 @@
         <a href="#" class="logo">RIDE<span class="dot">.</span></a>
       </div>
       <nav class="main-nav" id="mainNav">
+        <a href="index.html" class="active">Acceuil</a>
         <a href="models.html">Nos modèles</a>
         <a href="ocassion.html">Vos occasions</a>
         <a href="contact.html" class="btn-outline">Contact</a>
@@ -51,34 +52,37 @@
           <article class="card highlight">
             <h3>Top Ventes</h3>
             <div class="top-list">
-              <div class="top-item">
+              <a href="product-detail.html?model=R9" class="top-item">
                 <img src="https://cdn2.yamaha-motor.eu/prod/product-assets/2026/YZF900R9/2026-Yamaha-YZF900R9-EU-Icon_Blue-360-Degrees-005-03.jpg" alt="R9" />
                 <div class="top-info">
                   <strong>R9</strong>
-                  <span>€39 990 · 214 CH</span>
+                  <span>13 499 € · 119 CH</span>
                 </div>
-              </div>
-              <div class="top-item">
-                <img src="https://cdn2.yamaha-motor.eu/prod/product-assets/2025/XS850/2025-Yamaha-XS850-EU-Midnight_Black-360-Degrees-005-03.jpg" alt="XSR700" />
+              </a>
+
+              <a href="product-detail.html?model=xsr125" class="top-item">
+                <img src="https://cdn2.yamaha-motor.eu/prod/product-assets/2026/XS125/2026-Yamaha-XS125-EU-Yamaha_Blue-360-Degrees-005-03.jpg" alt="XSR125" />
                 <div class="top-info">
                   <strong>XSR125</strong>
-                  <span>€39 990 · 214 CH</span>
+                  <span>4 999 € · 15 CH</span>
                 </div>
-              </div>
-              <div class="top-item">
-                <img src="https://www.oneaddiction.com.au/assets/full/DF-MT07.jpg?20260415152045" alt="Yamaha MT-07" />
+              </a>
+
+              <a href="product-detail.html?model=mt-07" class="top-item">
+                <img src="https://cdn2.yamaha-motor.eu/prod/product-assets/2025/MT07A/2025-Yamaha-MT07A-EU-Icon_Blue-360-Degrees-005-03.jpg" alt="Yamaha MT-07" />
                 <div class="top-info">
                   <strong>MT-07</strong>
-                  <span>€7 999 · 73 CH</span>
+                  <span>7 999 € · 73.4 CH</span>
                 </div>
-              </div>
-              <div class="top-item">
-                <img src="https://cdn2.yamaha-motor.eu/prod/product-assets/2026/XTZ700SPR/2026-Yamaha-XTZ700SPR-EU-Sky_Blue-360-Degrees-005-03.jpg" alt="T700" />
+              </a>
+
+              <a href="product-detail.html?model=T700-rally" class="top-item">
+                <img src="https://cdn2.yamaha-motor.eu/prod/product-assets/2026/XTZ700SPR/2026-Yamaha-XTZ700SPR-EU-Sky_Blue-360-Degrees-005-03.jpg" alt="T700 Rally" />
                 <div class="top-info">
-                  <strong>T700-rally</strong>
-                  <span>€21 200 · 207 CH</span>
+                  <strong>T700 Rally</strong>
+                  <span>12 499 € · 73.4 CH</span>
                 </div>
-              </div>
+              </a>
             </div>
           </article>
 
@@ -203,6 +207,15 @@
       </div>
     </div>
   </footer>
+
+  <script>
+   const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    menuToggle.addEventListener('click', () => {
+      mainNav.classList.toggle('open');
+    });
+
+  </script>
 
 </body>
 </html>
