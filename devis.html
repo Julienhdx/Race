@@ -56,68 +56,6 @@ border: 1px solid rgba(255, 255, 255, 0.1);
 z-index: 5;
 }
 
-.loader-overlay {
-position: absolute;
-inset: 0;
-background: #0b0b0d;
-display: flex;
-flex-direction: column;
-align-items: center;
-justify-content: center;
-z-index: 10;
-transition: opacity 0.5s ease, visibility 0.5s ease;
-}
-
-.loader-overlay.hidden {
-opacity: 0;
-visibility: hidden;
-}
-
-.loader-logo {
-font-family: 'Montserrat', sans-serif;
-font-size: 2.8rem;
-font-weight: 800;
-color: #ffffff;
-letter-spacing: 2px;
-margin-bottom: 20px;
-animation: pulseLogo 1.5s infinite ease-in-out;
-}
-
-.loader-logo .dot {
-color: #3363ff;
-}
-
-.loader-bar-container {
-width: 220px;
-height: 4px;
-background: rgba(255, 255, 255, 0.1);
-border-radius: 4px;
-overflow: hidden;
-position: relative;
-}
-
-.loader-bar-fill {
-width: 0%;
-height: 100%;
-background: linear-gradient(90deg, #3347ff, #3363ff);
-border-radius: 4px;
-box-shadow: 0 0 10px #3363ff;
-transition: width 0.1s linear;
-}
-
-.loader-text {
-margin-top: 15px;
-color: #888;
-font-size: 0.85rem;
-letter-spacing: 1px;
-text-transform: uppercase;
-}
-
-@keyframes pulseLogo {
-0%, 100% { transform: scale(1); opacity: 0.9; }
-50% { transform: scale(1.05); opacity: 1; filter: drop-shadow(0 0 12px rgba(51, 99, 255, 0.6)); }
-}
-
 .config-panel {
 background: #151518;
 border-radius: 12px;
@@ -280,14 +218,6 @@ height: 380px;
 
 
 <div class="container-3d">
-<div id="loader-overlay" class="loader-overlay">
-<div class="loader-logo">RIDE<span class="dot">.</span></div>
-<div class="loader-bar-container">
-<div id="loader-progress" class="loader-bar-fill"></div>
-</div>
-<div class="loader-text">Chargement du modèle 3D...</div>
-</div>
-
 <model-viewer
 id="moto-3d-viewer"
 src=""
@@ -385,24 +315,6 @@ baseNumericPrice = parseInt(moto.price.replace(/[^0-9]/g, ''), 10) || 0;
 const viewer = document.getElementById('moto-3d-viewer');
 viewer.src = moto.model3D || 'assets/3d/default_motorcycle.glb';
 }
-
-
-const progressBar = document.getElementById('loader-progress');
-const loaderOverlay = document.getElementById('loader-overlay');
-const totalDuration = 5000;
-const intervalTime = 50;
-let elapsed = 0;
-
-const loaderInterval = setInterval(() => {
-elapsed += intervalTime;
-const percentage = Math.min((elapsed / totalDuration) * 100, 100);
-progressBar.style.width = `${percentage}%`;
-
-if (elapsed >= totalDuration) {
-clearInterval(loaderInterval);
-loaderOverlay.classList.add('hidden'); 
-}
-}, intervalTime);
 
 
 const checkboxes = document.querySelectorAll('.accessory-check');
